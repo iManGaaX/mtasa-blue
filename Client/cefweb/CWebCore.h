@@ -119,7 +119,7 @@ public:
     bool GetGPUEnabled() const noexcept;
 
 private:
-    typedef std::pair<bool, eWebFilterType> WebFilterPair;
+    using WebFilterPair = std::pair<bool, eWebFilterType>;
 
     CWebsiteRequests*              m_pRequestsGUI;
     std::list<CefRefPtr<CWebView>> m_WebViews;

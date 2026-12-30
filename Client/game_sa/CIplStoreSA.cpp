@@ -40,7 +40,7 @@ void CIplStoreSA::UnloadAndDisableStreaming(int iplId)
     if (!ipl)
         return;
 
-    typedef void*(__cdecl * Function_EnableStreaming)(int);
+    using Function_EnableStreaming = void*(__cdecl*)(int);
     ((Function_EnableStreaming)(0x405890))(iplId);
 
     // Empty range as in CIplStore::AddIplSlot, the next LoadIpl rebuilds it

@@ -7,11 +7,14 @@
  *  PURPOSE:     V8 helper classes and functions
  *
  *****************************************************************************/
+
+#pragma once
+
 #include <string>
 #include <sstream>
 #include <map>
 #include <cef3/cef/include/cef_app.h>
-typedef void (*JavascriptCallback)(CefRefPtr<CefFrame> frame, const CefV8ValueList& arguments);
+using JavascriptCallback = void (*)(CefRefPtr<CefFrame> frame, const CefV8ValueList& arguments);
 
 namespace V8Helpers
 {

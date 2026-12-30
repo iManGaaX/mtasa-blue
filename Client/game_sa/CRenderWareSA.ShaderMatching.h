@@ -72,7 +72,7 @@ struct SWildcardMatchChain
         }
 
         // Append to end
-        matchTypeList.push_back(SMatchType(strMatch, bAdditive));
+        matchTypeList.emplace_back(strMatch, bAdditive);
 
         // All subtractive matches at the start can be deleted
         while (!matchTypeList.empty() && !matchTypeList[0].bAdditive)
@@ -202,7 +202,7 @@ public:
                 else
                 {
                     // Layers
-                    outShaderLayers.layerList.push_back(SShaderInfoInstance(key.pShaderInfo, key.bAppendLayers));
+                    outShaderLayers.layerList.emplace_back(key.pShaderInfo, key.bAppendLayers);
                 }
             }
         }

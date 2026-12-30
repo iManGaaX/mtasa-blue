@@ -70,7 +70,7 @@ static std::unique_ptr<CPerfStatEventPacketUsageImpl> g_pPerfStatEventPacketUsag
 CPerfStatEventPacketUsage* CPerfStatEventPacketUsage::GetSingleton()
 {
     if (!g_pPerfStatEventPacketUsageImp)
-        g_pPerfStatEventPacketUsageImp.reset(new CPerfStatEventPacketUsageImpl());
+        g_pPerfStatEventPacketUsageImp = std::make_unique<CPerfStatEventPacketUsageImpl>();
     return g_pPerfStatEventPacketUsageImp.get();
 }
 

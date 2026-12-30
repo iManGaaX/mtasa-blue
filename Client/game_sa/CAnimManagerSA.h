@@ -72,7 +72,7 @@
 
 class CAnimManagerSA : public CAnimManager
 {
-    typedef std::unique_ptr<CAnimBlendStaticAssociation> StaticAssocIntface_type;
+    using StaticAssocIntface_type = std::unique_ptr<CAnimBlendStaticAssociation>;
 
 public:
     CAnimManagerSA();

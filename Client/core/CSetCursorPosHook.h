@@ -15,7 +15,7 @@
 #include "CSingleton.h"
 #include <core/CSetCursorPosHookInterface.h>
 
-typedef BOOL(WINAPI* pSetCursorPos)(int X, int Y);
+using pSetCursorPos = BOOL(WINAPI*)(int X, int Y);
 
 class CSetCursorPosHook : public CSetCursorPosHookInterface, public CSingleton<CSetCursorPosHook>
 {

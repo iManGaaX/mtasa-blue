@@ -124,7 +124,7 @@ static std::unique_ptr<CPerfStatFunctionTimingImpl> g_pPerfStatFunctionTimingImp
 CPerfStatFunctionTiming* CPerfStatFunctionTiming::GetSingleton()
 {
     if (!g_pPerfStatFunctionTimingImp)
-        g_pPerfStatFunctionTimingImp.reset(new CPerfStatFunctionTimingImpl());
+        g_pPerfStatFunctionTimingImp = std::make_unique<CPerfStatFunctionTimingImpl>();
     return g_pPerfStatFunctionTimingImp.get();
 }
 

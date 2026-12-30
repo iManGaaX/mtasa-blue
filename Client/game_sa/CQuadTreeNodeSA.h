@@ -51,6 +51,6 @@ void CQuadTreeNodesSAInterface<T>::RemoveAllItems()
 template <class T>
 char CQuadTreeNodesSAInterface<T>::AddItem(T* item, CRect* boudingBox)
 {
-    typedef char(__thiscall * CQuadTreeNode_AddItem_t)(CQuadTreeNodesSAInterface*, void*, CRect*);
+    using CQuadTreeNode_AddItem_t = char(__thiscall*)(CQuadTreeNodesSAInterface*, void*, CRect*);
     return ((CQuadTreeNode_AddItem_t)(0x552CD0))(this, item, boudingBox);
 };

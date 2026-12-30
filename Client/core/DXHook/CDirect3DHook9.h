@@ -11,7 +11,7 @@
 
 #pragma once
 
-typedef IDirect3D9*(__stdcall* pDirect3DCreate)(int SDKVersion);
+using pDirect3DCreate = IDirect3D9*(__stdcall*)(int SDKVersion);
 
 class CDirect3DHook9 : public CSingleton<CDirect3DHook9>
 {

@@ -11,7 +11,7 @@
 
 #pragma once
 
-typedef HRESULT(__stdcall* pDirectInputCreate)(HINSTANCE hinst, DWORD dwVersion, REFIID riidltf, LPVOID* ppvOut, LPUNKNOWN punkOuter);
+using pDirectInputCreate = HRESULT(__stdcall*)(HINSTANCE hinst, DWORD dwVersion, REFIID riidltf, LPVOID* ppvOut, LPUNKNOWN punkOuter);
 
 class CDirectInputHook8 : public CSingleton<CDirectInputHook8>
 {

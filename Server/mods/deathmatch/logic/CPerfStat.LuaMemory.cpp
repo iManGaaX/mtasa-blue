@@ -35,7 +35,7 @@ namespace
         int TextItemCount;
     };
 
-    typedef std::map<CLuaMain*, CLuaMainMemory> CLuaMainMemoryMap;
+    using CLuaMainMemoryMap = std::map<CLuaMain*, CLuaMainMemory>;
     class CAllLuaMemory
     {
     public:
@@ -87,7 +87,7 @@ static std::unique_ptr<CPerfStatLuaMemoryImpl> g_pPerfStatLuaMemoryImp;
 CPerfStatLuaMemory* CPerfStatLuaMemory::GetSingleton()
 {
     if (!g_pPerfStatLuaMemoryImp)
-        g_pPerfStatLuaMemoryImp.reset(new CPerfStatLuaMemoryImpl());
+        g_pPerfStatLuaMemoryImp = std::make_unique<CPerfStatLuaMemoryImpl>();
     return g_pPerfStatLuaMemoryImp.get();
 }
 

@@ -55,7 +55,7 @@ static std::unique_ptr<CPerfStatServerTimingImpl> g_pPerfStatServerTimingImp;
 CPerfStatServerTiming* CPerfStatServerTiming::GetSingleton()
 {
     if (!g_pPerfStatServerTimingImp)
-        g_pPerfStatServerTimingImp.reset(new CPerfStatServerTimingImpl());
+        g_pPerfStatServerTimingImp = std::make_unique<CPerfStatServerTimingImpl>();
     return g_pPerfStatServerTimingImp.get();
 }
 

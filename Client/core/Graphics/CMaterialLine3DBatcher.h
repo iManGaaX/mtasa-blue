@@ -8,7 +8,9 @@
  *
  *****************************************************************************/
 
-typedef uint LINEINDEX;
+#pragma once
+
+using LINEINDEX = uint;
 
 struct SMaterialLine3DItem
 {

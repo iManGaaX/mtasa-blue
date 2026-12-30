@@ -40,7 +40,7 @@ void CTxdPoolSA::RemoveTextureDictonarySlot(std::uint32_t uiTxdId)
     if (!(*m_ppTxdPoolInterface)->IsContains(uiTxdId))
         return;
 
-    typedef std::uint32_t(__cdecl * Function_TxdReleaseSlot)(std::uint32_t uiTxdId);
+    using Function_TxdReleaseSlot = std::uint32_t(__cdecl*)(std::uint32_t uiTxdId);
     ((Function_TxdReleaseSlot)(0x731E90))(uiTxdId);
 
     (*m_ppTxdPoolInterface)->Release(uiTxdId);

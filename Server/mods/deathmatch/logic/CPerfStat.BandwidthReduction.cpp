@@ -57,7 +57,7 @@ static std::unique_ptr<CPerfStatBandwidthReductionImpl> g_pPerfStatBandwidthRedu
 CPerfStatBandwidthReduction* CPerfStatBandwidthReduction::GetSingleton()
 {
     if (!g_pPerfStatBandwidthReductionImp)
-        g_pPerfStatBandwidthReductionImp.reset(new CPerfStatBandwidthReductionImpl());
+        g_pPerfStatBandwidthReductionImp = std::make_unique<CPerfStatBandwidthReductionImpl>();
     return g_pPerfStatBandwidthReductionImp.get();
 }
 

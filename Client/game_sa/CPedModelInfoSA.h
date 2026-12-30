@@ -15,7 +15,7 @@
 #include <game/CPedModelInfo.h>
 
 class ePedStats;
-typedef long AssocGroupID;
+using AssocGroupID = long;
 
 #define FUNC_SetMotionAnimGroup        0x5b3580
 #define FUNC_CPedModelInfo_Constructor 0x4c57a0

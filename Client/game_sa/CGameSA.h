@@ -113,7 +113,7 @@ struct SCheatSA
 class CGameSA : public CGame
 {
     friend class COffsets;
-    typedef std::unique_ptr<CAnimBlendAssocGroup> AssocGroup_type;
+    using AssocGroup_type = std::unique_ptr<CAnimBlendAssocGroup>;
 
 private:
     CWeaponInfo*                      WeaponInfos[NUM_WeaponInfosTotal];

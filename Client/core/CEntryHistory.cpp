@@ -95,7 +95,7 @@ void CEntryHistory::LoadFromFile(SString filename)
     std::ifstream infile(FromUTF8(filepath));
     while (infile.getline(buffer, 256))
         if (buffer[0] && !Contains(buffer))
-            m_entries.push_back(CEntryHistoryItem(buffer));
+            m_entries.emplace_back(buffer);
     infile.close();
 }
 

@@ -64,7 +64,7 @@ static std::unique_ptr<CPerfStatDebugTableImpl> g_pPerfStatDebugTableImp;
 CPerfStatDebugTable* CPerfStatDebugTable::GetSingleton()
 {
     if (!g_pPerfStatDebugTableImp)
-        g_pPerfStatDebugTableImp.reset(new CPerfStatDebugTableImpl());
+        g_pPerfStatDebugTableImp = std::make_unique<CPerfStatDebugTableImpl>();
     return g_pPerfStatDebugTableImp.get();
 }
 
