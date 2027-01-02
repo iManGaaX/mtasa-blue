@@ -391,8 +391,8 @@ bool CSimPlayerManager::HandleBulletSync(const NetServerPlayerID& socket, NetBit
         return true;
     }
 
-    const CVector& shotStart = packet->m_cache.start.data.vecPosition;
-    const CVector& shotEnd = packet->m_cache.end.data.vecPosition;
+    const CVector shotStart(packet->m_cache.start.data.vecPosition.fX, packet->m_cache.start.data.vecPosition.fY, packet->m_cache.start.data.vecPosition.fZ);
+    const CVector shotEnd(packet->m_cache.end.data.vecPosition.fX, packet->m_cache.end.data.vecPosition.fY, packet->m_cache.end.data.vecPosition.fZ);
 
     const auto weaponType = static_cast<std::uint8_t>(packet->m_cache.weapon);
 

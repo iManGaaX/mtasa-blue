@@ -61,14 +61,17 @@ bool CBulletsyncPacket::ReadWeaponAndPositions(NetBitStreamInterface& stream)
     if (!stream.Read(&m_start) || !stream.Read(&m_end))
         return false;
 
-    if (!m_start.data.vecPosition.IsValid() || !m_end.data.vecPosition.IsValid())
+    const CVector vecStart(m_start.data.vecPosition.fX, m_start.data.vecPosition.fY, m_start.data.vecPosition.fZ);
+    const CVector vecEnd(m_end.data.vecPosition.fX, m_end.data.vecPosition.fY, m_end.data.vecPosition.fZ);
+
+    if (!vecStart.IsValid() || !vecEnd.IsValid())
         return false;
 
     // Huge coordinates can crash other players
-    if (!m_start.data.vecPosition.IsInWorldBounds(true) || !m_end.data.vecPosition.IsInWorldBounds(true))
+    if (!vecStart.IsInWorldBounds(true) || !vecEnd.IsInWorldBounds(true))
         return false;
 
-    if (!ValidateTrajectory(m_start.data.vecPosition, m_end.data.vecPosition))
+    if (!ValidateTrajectory(vecStart, vecEnd))
         return false;
 
     return true;
@@ -181,14 +184,17 @@ bool CBulletsyncPacket::Write(NetBitStreamInterface& stream) const
     if (id == INVALID_ELEMENT_ID)
         return false;
 
-    if (!m_start.data.vecPosition.IsValid() || !m_end.data.vecPosition.IsValid())
+    const CVector vecStart(m_start.data.vecPosition.fX, m_start.data.vecPosition.fY, m_start.data.vecPosition.fZ);
+    const CVector vecEnd(m_end.data.vecPosition.fX, m_end.data.vecPosition.fY, m_end.data.vecPosition.fZ);
+
+    if (!vecStart.IsValid() || !vecEnd.IsValid())
         return false;
 
     // Huge coordinates can crash other players
-    if (!m_start.data.vecPosition.IsInWorldBounds(true) || !m_end.data.vecPosition.IsInWorldBounds(true))
+    if (!vecStart.IsInWorldBounds(true) || !vecEnd.IsInWorldBounds(true))
         return false;
 
-    if (!ValidateTrajectory(m_start.data.vecPosition, m_end.data.vecPosition))
+    if (!ValidateTrajectory(vecStart, vecEnd))
         return false;
 
     auto weaponType = static_cast<std::uint8_t>(m_weapon);

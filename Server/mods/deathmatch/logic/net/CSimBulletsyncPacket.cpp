@@ -28,14 +28,17 @@ bool CSimBulletsyncPacket::Read(NetBitStreamInterface& stream)
     if (!stream.Read(&m_cache.start) || !stream.Read(&m_cache.end))
         return false;
 
-    if (!m_cache.start.data.vecPosition.IsValid() || !m_cache.end.data.vecPosition.IsValid())
+    const CVector vecStart(m_cache.start.data.vecPosition.fX, m_cache.start.data.vecPosition.fY, m_cache.start.data.vecPosition.fZ);
+    const CVector vecEnd(m_cache.end.data.vecPosition.fX, m_cache.end.data.vecPosition.fY, m_cache.end.data.vecPosition.fZ);
+
+    if (!vecStart.IsValid() || !vecEnd.IsValid())
         return false;
 
     // Huge coordinates can crash other players
-    if (!m_cache.start.data.vecPosition.IsInWorldBounds(true) || !m_cache.end.data.vecPosition.IsInWorldBounds(true))
+    if (!vecStart.IsInWorldBounds(true) || !vecEnd.IsInWorldBounds(true))
         return false;
 
-    if (!CBulletsyncPacket::ValidateTrajectory(m_cache.start.data.vecPosition, m_cache.end.data.vecPosition))
+    if (!CBulletsyncPacket::ValidateTrajectory(vecStart, vecEnd))
         return false;
 
     if (stream.ReadBit())

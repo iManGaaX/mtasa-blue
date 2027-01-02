@@ -2617,7 +2617,10 @@ void CGame::Packet_Bulletsync(CBulletsyncPacket& packet)
     // Note: Don't check ammo in clip here - it can be out of sync due to network timing
     // The total ammo check above is sufficient
 
-    const float distanceSq = (packet.m_start.data.vecPosition - packet.m_end.data.vecPosition).LengthSquared();
+    const CVector vecStart(packet.m_start.data.vecPosition.fX, packet.m_start.data.vecPosition.fY, packet.m_start.data.vecPosition.fZ);
+    const CVector vecEnd(packet.m_end.data.vecPosition.fX, packet.m_end.data.vecPosition.fY, packet.m_end.data.vecPosition.fZ);
+
+    const float distanceSq = (vecStart - vecEnd).LengthSquared();
 
     // Measure the shot against the weapon's widest skill tier, because a player
     // whose stat has never been raised would otherwise be measured against the
@@ -2644,18 +2647,18 @@ void CGame::Packet_Bulletsync(CBulletsyncPacket& packet)
 
     CLuaArguments args;
     args.PushNumber(packet.m_weapon);
-    args.PushNumber(packet.m_end.data.vecPosition.fX);
-    args.PushNumber(packet.m_end.data.vecPosition.fY);
-    args.PushNumber(packet.m_end.data.vecPosition.fZ);
+    args.PushNumber(vecEnd.fX);
+    args.PushNumber(vecEnd.fY);
+    args.PushNumber(vecEnd.fZ);
 
     if (packet.m_damaged == INVALID_ELEMENT_ID)
         args.PushNil();
     else
         args.PushElement(CElementIDs::GetElement(packet.m_damaged));
 
-    args.PushNumber(packet.m_start.data.vecPosition.fX);
-    args.PushNumber(packet.m_start.data.vecPosition.fY);
-    args.PushNumber(packet.m_start.data.vecPosition.fZ);
+    args.PushNumber(vecStart.fX);
+    args.PushNumber(vecStart.fY);
+    args.PushNumber(vecStart.fZ);
 
     player->CallEvent("onPlayerWeaponFire", args);
 

@@ -44,19 +44,22 @@ bool CCustomWeaponBulletSyncPacket::Read(NetBitStreamInterface& stream)
     if (!stream.Read(&m_start) || !stream.Read(&m_end))
         return false;
 
-    if (!m_start.data.vecPosition.IsValid() || !m_end.data.vecPosition.IsValid())
+    const CVector vecStart(m_start.data.vecPosition.fX, m_start.data.vecPosition.fY, m_start.data.vecPosition.fZ);
+    const CVector vecEnd(m_end.data.vecPosition.fX, m_end.data.vecPosition.fY, m_end.data.vecPosition.fZ);
+
+    if (!vecStart.IsValid() || !vecEnd.IsValid())
         return false;
 
     // Huge coordinates could crash other players
-    if (!m_start.data.vecPosition.IsInWorldBounds(true) || !m_end.data.vecPosition.IsInWorldBounds(true))
+    if (!vecStart.IsInWorldBounds(true) || !vecEnd.IsInWorldBounds(true))
         return false;
 
     // Mirror the player path proximity check so a hacked client cannot
     // report shots from anywhere on the map
     const CVector& playerPos = pPlayer->GetPosition();
-    float          dx = m_start.data.vecPosition.fX - playerPos.fX;
-    float          dy = m_start.data.vecPosition.fY - playerPos.fY;
-    float          dz = m_start.data.vecPosition.fZ - playerPos.fZ;
+    float          dx = vecStart.fX - playerPos.fX;
+    float          dy = vecStart.fY - playerPos.fY;
+    float          dz = vecStart.fZ - playerPos.fZ;
     float          distSq = dx * dx + dy * dy + dz * dz;
 
     // Allow larger distance if player is in vehicle (vehicle guns have offsets,
@@ -69,7 +72,7 @@ bool CCustomWeaponBulletSyncPacket::Read(NetBitStreamInterface& stream)
     // shot length cap follows the weapon's own stat instead of the fixed
     // 400 m cap. A zero, negative or non-finite scripted range falls back to
     // the fixed cap.
-    const float movementSq = (m_end.data.vecPosition - m_start.data.vecPosition).LengthSquared();
+    const float movementSq = (vecEnd - vecStart).LengthSquared();
     if (!std::isfinite(movementSq))
         return false;
 
