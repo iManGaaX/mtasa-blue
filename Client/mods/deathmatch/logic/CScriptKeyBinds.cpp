@@ -11,6 +11,15 @@
 
 #include "StdInc.h"
 
+// Binds using the same handler but different arguments are distinct bindings
+static bool AreBindArgumentsEqual(const CLuaArguments& left, const CLuaArguments& right)
+{
+    if (left.Count() != right.Count())
+        return false;
+
+    return std::equal(left.begin(), left.end(), right.begin(), [](CLuaArgument* lhs, CLuaArgument* rhs) { return *lhs == *rhs; });
+}
+
 using std::list;
 
 static const SFixedArray<SScriptBindableKey, 107> g_bkKeys = {{{"mouse1"},
@@ -336,7 +345,7 @@ bool CScriptKeyBinds::AddKeyFunction(const char* szKey, bool bHitState, CLuaMain
     const SScriptBindableKey* pKey = GetBindableFromKey(szKey);
     if (pKey)
     {
-        if (KeyFunctionExists(pKey, pLuaMain, true, bHitState, iLuaFunction))
+        if (KeyFunctionExists(pKey, pLuaMain, true, bHitState, iLuaFunction, &Arguments))
             return false;
 
         CScriptKeyFunctionBind* pBind = new CScriptKeyFunctionBind;
@@ -358,7 +367,7 @@ bool CScriptKeyBinds::AddKeyFunction(const SScriptBindableKey* pKey, bool bHitSt
 {
     if (pKey)
     {
-        if (KeyFunctionExists(pKey, pLuaMain, true, bHitState, iLuaFunction))
+        if (KeyFunctionExists(pKey, pLuaMain, true, bHitState, iLuaFunction, &Arguments))
             return false;
 
         CScriptKeyFunctionBind* pBind = new CScriptKeyFunctionBind;
@@ -426,18 +435,19 @@ bool CScriptKeyBinds::RemoveKeyFunction(const SScriptBindableKey* pKey, CLuaMain
     return bFound;
 }
 
-bool CScriptKeyBinds::KeyFunctionExists(const char* szKey, CLuaMain* pLuaMain, bool bCheckHitState, bool bHitState, const CLuaFunctionRef& iLuaFunction)
+bool CScriptKeyBinds::KeyFunctionExists(const char* szKey, CLuaMain* pLuaMain, bool bCheckHitState, bool bHitState, const CLuaFunctionRef& iLuaFunction,
+                                        const CLuaArguments* pArguments)
 {
     const SScriptBindableKey* pKey = GetBindableFromKey(szKey);
     if (pKey)
     {
-        return KeyFunctionExists(pKey, pLuaMain, bCheckHitState, bHitState, iLuaFunction);
+        return KeyFunctionExists(pKey, pLuaMain, bCheckHitState, bHitState, iLuaFunction, pArguments);
     }
     return false;
 }
 
 bool CScriptKeyBinds::KeyFunctionExists(const SScriptBindableKey* pKey, CLuaMain* pLuaMain, bool bCheckHitState, bool bHitState,
-                                        const CLuaFunctionRef& iLuaFunction)
+                                        const CLuaFunctionRef& iLuaFunction, const CLuaArguments* pArguments)
 {
     bool                            bFound = false;
     list<CScriptKeyBind*>           cloneList = m_List;
@@ -455,7 +465,10 @@ bool CScriptKeyBinds::KeyFunctionExists(const SScriptBindableKey* pKey, CLuaMain
                     {
                         if (IS_REFNIL(iLuaFunction) || pBind->m_iLuaFunction == iLuaFunction)
                         {
-                            bFound = true;
+                            if (pArguments == nullptr || AreBindArgumentsEqual(pBind->m_Arguments, *pArguments))
+                            {
+                                bFound = true;
+                            }
                         }
                     }
                 }
@@ -498,7 +511,7 @@ bool CScriptKeyBinds::AddControlFunction(const char* szControl, bool bHitState, 
     const SScriptBindableGTAControl* pControl = GetBindableFromControl(szControl);
     if (pControl)
     {
-        if (ControlFunctionExists(pControl, pLuaMain, true, bHitState, iLuaFunction))
+        if (ControlFunctionExists(pControl, pLuaMain, true, bHitState, iLuaFunction, &Arguments))
             return false;
 
         CScriptControlFunctionBind* pBind = new CScriptControlFunctionBind;
@@ -521,7 +534,7 @@ bool CScriptKeyBinds::AddControlFunction(const SScriptBindableGTAControl* pContr
 {
     if (pControl)
     {
-        if (ControlFunctionExists(pControl, pLuaMain, true, bHitState, iLuaFunction))
+        if (ControlFunctionExists(pControl, pLuaMain, true, bHitState, iLuaFunction, &Arguments))
             return false;
 
         CScriptControlFunctionBind* pBind = new CScriptControlFunctionBind;
@@ -589,18 +602,19 @@ bool CScriptKeyBinds::RemoveControlFunction(const SScriptBindableGTAControl* pCo
     return bFound;
 }
 
-bool CScriptKeyBinds::ControlFunctionExists(const char* szControl, CLuaMain* pLuaMain, bool bCheckHitState, bool bHitState, const CLuaFunctionRef& iLuaFunction)
+bool CScriptKeyBinds::ControlFunctionExists(const char* szControl, CLuaMain* pLuaMain, bool bCheckHitState, bool bHitState, const CLuaFunctionRef& iLuaFunction,
+                                            const CLuaArguments* pArguments)
 {
     const SScriptBindableGTAControl* pControl = GetBindableFromControl(szControl);
     if (pControl)
     {
-        return ControlFunctionExists(pControl, pLuaMain, bCheckHitState, bHitState, iLuaFunction);
+        return ControlFunctionExists(pControl, pLuaMain, bCheckHitState, bHitState, iLuaFunction, pArguments);
     }
     return false;
 }
 
 bool CScriptKeyBinds::ControlFunctionExists(const SScriptBindableGTAControl* pControl, CLuaMain* pLuaMain, bool bCheckHitState, bool bHitState,
-                                            const CLuaFunctionRef& iLuaFunction)
+                                            const CLuaFunctionRef& iLuaFunction, const CLuaArguments* pArguments)
 {
     bool                            bFound = false;
     list<CScriptKeyBind*>           cloneList = m_List;
@@ -618,7 +632,10 @@ bool CScriptKeyBinds::ControlFunctionExists(const SScriptBindableGTAControl* pCo
                     {
                         if (IS_REFNIL(iLuaFunction) || pBind->m_iLuaFunction == iLuaFunction)
                         {
-                            bFound = true;
+                            if (pArguments == nullptr || AreBindArgumentsEqual(pBind->m_Arguments, *pArguments))
+                            {
+                                bFound = true;
+                            }
                         }
                     }
                 }

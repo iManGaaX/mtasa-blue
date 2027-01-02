@@ -96,9 +96,9 @@ public:
     bool RemoveKeyFunction(const SScriptBindableKey* pKey, CLuaMain* pLuaMain, bool bCheckHitState = false, bool bHitState = true,
                            const CLuaFunctionRef& iLuaFunction = CLuaFunctionRef());
     bool KeyFunctionExists(const char* szKey, CLuaMain* pLuaMain = NULL, bool bCheckHitState = false, bool bHitState = true,
-                           const CLuaFunctionRef& iLuaFunction = CLuaFunctionRef());
+                           const CLuaFunctionRef& iLuaFunction = CLuaFunctionRef(), const CLuaArguments* pArguments = nullptr);
     bool KeyFunctionExists(const SScriptBindableKey* pKey, CLuaMain* pLuaMain = NULL, bool bCheckHitState = false, bool bHitState = true,
-                           const CLuaFunctionRef& iLuaFunction = CLuaFunctionRef());
+                           const CLuaFunctionRef& iLuaFunction = CLuaFunctionRef(), const CLuaArguments* pArguments = nullptr);
 
     // Control-function bind funcs
     bool AddControlFunction(const char* szControl, bool bHitState, CLuaMain* pLuaMain, const CLuaFunctionRef& iLuaFunction, CLuaArguments& Arguments);
@@ -109,9 +109,9 @@ public:
     bool RemoveControlFunction(const SScriptBindableGTAControl* pControl, CLuaMain* pLuaMain, bool bCheckHitState = false, bool bHitState = true,
                                const CLuaFunctionRef& iLuaFunction = CLuaFunctionRef());
     bool ControlFunctionExists(const char* szControl, CLuaMain* pLuaMain = NULL, bool bCheckHitState = false, bool bHitState = true,
-                               const CLuaFunctionRef& iLuaFunction = CLuaFunctionRef());
+                               const CLuaFunctionRef& iLuaFunction = CLuaFunctionRef(), const CLuaArguments* pArguments = nullptr);
     bool ControlFunctionExists(const SScriptBindableGTAControl* pControl, CLuaMain* pLuaMain = NULL, bool bCheckHitState = false, bool bHitState = true,
-                               const CLuaFunctionRef& iLuaFunction = CLuaFunctionRef());
+                               const CLuaFunctionRef& iLuaFunction = CLuaFunctionRef(), const CLuaArguments* pArguments = nullptr);
 
     void RemoveAllKeys(CLuaMain* pLuaMain);
 

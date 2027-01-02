@@ -13,6 +13,17 @@
 #include "CKeyBinds.h"
 #include "CPlayer.h"
 
+#include <algorithm>
+
+// Binds using the same handler but different arguments are distinct bindings
+static bool AreBindArgumentsEqual(const CLuaArguments& left, const CLuaArguments& right)
+{
+    if (left.Count() != right.Count())
+        return false;
+
+    return std::equal(left.begin(), left.end(), right.begin(), [](const CLuaArgument* lhs, const CLuaArgument* rhs) { return *lhs == *rhs; });
+}
+
 static const SFixedArray<SBindableKey, 106> g_bkKeys = {{{"mouse1"},
                                                          {"mouse2"},
                                                          {"mouse3"},
@@ -357,7 +368,7 @@ bool CKeyBinds::AddKeyFunction(const char* szKey, bool bHitState, CLuaMain* pLua
     const SBindableKey* pKey = GetBindableFromKey(szKey);
     if (pKey)
     {
-        if (KeyFunctionExists(szKey, pLuaMain, true, bHitState, iLuaFunction))
+        if (KeyFunctionExists(szKey, pLuaMain, true, bHitState, iLuaFunction, &Arguments))
             return false;
 
         CKeyFunctionBind* pBind = new CKeyFunctionBind;
@@ -378,7 +389,7 @@ bool CKeyBinds::AddKeyFunction(const SBindableKey* pKey, bool bHitState, CLuaMai
 {
     if (pKey)
     {
-        if (KeyFunctionExists(pKey->szKey, pLuaMain, true, bHitState, iLuaFunction))
+        if (KeyFunctionExists(pKey->szKey, pLuaMain, true, bHitState, iLuaFunction, &Arguments))
             return false;
 
         CKeyFunctionBind* pBind = new CKeyFunctionBind;
@@ -435,14 +446,15 @@ bool CKeyBinds::RemoveKeyFunction(const char* szKey, CLuaMain* pLuaMain, bool bC
     return bFound;
 }
 
-bool CKeyBinds::KeyFunctionExists(const char* szKey, CLuaMain* pLuaMain, bool bCheckHitState, bool bHitState, const CLuaFunctionRef& iLuaFunction)
+bool CKeyBinds::KeyFunctionExists(const char* szKey, CLuaMain* pLuaMain, bool bCheckHitState, bool bHitState, const CLuaFunctionRef& iLuaFunction,
+                                  const CLuaArguments* pArguments)
 {
     bool                           bFound = false;
     std::list<CKeyBind*>           cloneList = m_List;
     std::list<CKeyBind*>::iterator iter = cloneList.begin();
     for (; iter != cloneList.end(); ++iter)
     {
-        if ((*iter)->GetType() == KEY_BIND_FUNCTION)
+        if (!(*iter)->IsBeingDeleted() && (*iter)->GetType() == KEY_BIND_FUNCTION)
         {
             CKeyFunctionBind* pBind = static_cast<CKeyFunctionBind*>(*iter);
             if (stricmp(szKey, pBind->boundKey->szKey) == 0)
@@ -453,7 +465,10 @@ bool CKeyBinds::KeyFunctionExists(const char* szKey, CLuaMain* pLuaMain, bool bC
                     {
                         if (IS_REFNIL(iLuaFunction) || pBind->m_iLuaFunction == iLuaFunction)
                         {
-                            bFound = true;
+                            if (pArguments == nullptr || AreBindArgumentsEqual(pBind->m_Arguments, *pArguments))
+                            {
+                                bFound = true;
+                            }
                         }
                     }
                 }
@@ -498,7 +513,7 @@ bool CKeyBinds::AddControlFunction(const char* szControl, bool bHitState, CLuaMa
     const SBindableGTAControl* pControl = GetBindableFromControl(szControl);
     if (pControl)
     {
-        if (ControlFunctionExists(szControl, pLuaMain, true, bHitState, iLuaFunction))
+        if (ControlFunctionExists(szControl, pLuaMain, true, bHitState, iLuaFunction, &Arguments))
             return false;
 
         CControlFunctionBind* pBind = new CControlFunctionBind;
@@ -521,7 +536,7 @@ bool CKeyBinds::AddControlFunction(const SBindableGTAControl* pControl, bool bHi
 {
     if (pControl)
     {
-        if (ControlFunctionExists(pControl->szControl, pLuaMain, true, bHitState, iLuaFunction))
+        if (ControlFunctionExists(pControl->szControl, pLuaMain, true, bHitState, iLuaFunction, &Arguments))
             return false;
 
         CControlFunctionBind* pBind = new CControlFunctionBind;
@@ -578,14 +593,15 @@ bool CKeyBinds::RemoveControlFunction(const char* szControl, CLuaMain* pLuaMain,
     return bFound;
 }
 
-bool CKeyBinds::ControlFunctionExists(const char* szControl, CLuaMain* pLuaMain, bool bCheckHitState, bool bHitState, const CLuaFunctionRef& iLuaFunction)
+bool CKeyBinds::ControlFunctionExists(const char* szControl, CLuaMain* pLuaMain, bool bCheckHitState, bool bHitState, const CLuaFunctionRef& iLuaFunction,
+                                      const CLuaArguments* pArguments)
 {
     bool                           bFound = false;
     std::list<CKeyBind*>           cloneList = m_List;
     std::list<CKeyBind*>::iterator iter = cloneList.begin();
     for (; iter != cloneList.end(); ++iter)
     {
-        if ((*iter)->GetType() == KEY_BIND_CONTROL_FUNCTION)
+        if (!(*iter)->IsBeingDeleted() && (*iter)->GetType() == KEY_BIND_CONTROL_FUNCTION)
         {
             CControlFunctionBind* pBind = static_cast<CControlFunctionBind*>(*iter);
             if (stricmp(szControl, pBind->boundControl->szControl) == 0)
@@ -596,7 +612,10 @@ bool CKeyBinds::ControlFunctionExists(const char* szControl, CLuaMain* pLuaMain,
                     {
                         if (IS_REFNIL(iLuaFunction) || pBind->m_iLuaFunction == iLuaFunction)
                         {
-                            bFound = true;
+                            if (pArguments == nullptr || AreBindArgumentsEqual(pBind->m_Arguments, *pArguments))
+                            {
+                                bFound = true;
+                            }
                         }
                     }
                 }
