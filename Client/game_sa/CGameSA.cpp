@@ -1114,6 +1114,9 @@ void CGameSA::GetShaderReplacementStats(SShaderReplacementStats& outStats)
 
 void CGameSA::RemoveGameWorld()
 {
+    // CPopulation::ConvertAllObjectsToDummyObjects
+    ((void (*)())0x616420)();
+
     m_pIplStore->SetDynamicIplStreamingEnabled(false);
 
     m_pCoverManager->RemoveAllCovers();
@@ -1135,7 +1138,10 @@ void CGameSA::RestoreGameWorld()
     m_Pools->GetBuildingsPool().RestoreBackup();
     m_Pools->GetDummyPool().RestoreBackup();
 
-    m_pIplStore->SetDynamicIplStreamingEnabled(true, [](CIplSAInterface* ipl) { return memcmp("barriers", ipl->name, 8) != 0; });
+    // Off by default in GTA
+    static const std::set<std::string_view> defaultOff = {"barriers1", "barriers2", "carter", "crack", "truthsfarm"};
+
+    m_pIplStore->SetDynamicIplStreamingEnabled(true, [](CIplSAInterface* ipl) { return !defaultOff.count(ipl->name); });
     m_isGameWorldRemoved = false;
 }
 
