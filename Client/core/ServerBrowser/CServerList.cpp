@@ -212,6 +212,10 @@ void CServerList::Refresh()
 
 void CServerList::RescanVisibleServers()
 {
+    // Wait for the current scan pass to finish, otherwise the already counted servers would be counted again
+    if (m_iPass != 0)
+        return;
+
     std::vector<SAddressPort> endpointList;
     CCore::GetSingleton().GetLocalGUI()->GetMainMenu()->GetServerBrowser()->GetVisibleEndPointList(endpointList);
 
@@ -226,7 +230,7 @@ void CServerList::RescanVisibleServers()
         }
     }
 
-    if (queuedServers > 0 && m_iPass == 0)
+    if (queuedServers > 0)
     {
         m_iPass = 2;
         m_nScanned = m_Servers.size() - queuedServers;
