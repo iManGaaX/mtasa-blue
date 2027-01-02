@@ -5201,7 +5201,7 @@ void CPacketHandler::Packet_LuaEvent(NetBitStreamInterface& bitStream)
                         if (pEntity)
                         {
                             pEntity->CallEvent(szName, Arguments, true, nullptr,
-                                               g_pClientGame->GetResourceManager()->GetResourceFromNetID(INVALID_RESOURCE_NET_ID));
+                                               g_pClientGame->GetResourceManager()->GetResourceFromNetID(usSourceResourceNetID));
                         }
                     }
                     else
